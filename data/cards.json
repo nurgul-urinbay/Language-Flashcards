@@ -1,0 +1,10 @@
+[
+  { "id": 1, "word": "Ephemeral", "translation": "Өткінші", "language": "English", "level": "C1", "learned": false, "difficulty": 7, "tags": ["adjective", "abstract"], "addedAt": "2026-12-01" },
+  { "id": 2, "word": "Resilient", "translation": "Төзімді", "language": "English", "level": "B2", "learned": true, "difficulty": 4, "tags": ["adjective", "character"], "addedAt": "2026-12-01" },
+  { "id": 3, "word": "Meticulous", "translation": "Мұқият", "language": "English", "level": "C1", "learned": false, "difficulty": 6, "tags": ["adjective", "work"], "addedAt": "2026-12-02" },
+  { "id": 4, "word": "Benevolent", "translation": "Қайырымды", "language": "English", "level": "C1", "learned": false, "difficulty": 7, "tags": ["adjective", "character"], "addedAt": "2026-12-02" },
+  { "id": 5, "word": "Eloquent", "translation": "Шешен", "language": "English", "level": "C1", "learned": true, "difficulty": 5, "tags": ["adjective", "speech"], "addedAt": "2026-12-03" },
+  { "id": 6, "word": "Ambiguous", "translation": "Екіұшты", "language": "English", "level": "B2", "learned": false, "difficulty": 5, "tags": ["adjective", "abstract"], "addedAt": "2026-12-03" },
+  { "id": 7, "word": "Pragmatic", "translation": "Прагматикалық", "language": "English", "level": "B2", "learned": true, "difficulty": 4, "tags": ["adjective", "thinking"], "addedAt": "2026-12-04" },
+  { "id": 8, "word": "Candid", "translation": "Ашық", "language": "English", "level": "B2", "learned": false, "difficulty": 3, "tags": ["adjective", "speech"], "addedAt": "2026-12-05" }
+]
