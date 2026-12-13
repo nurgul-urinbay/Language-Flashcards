@@ -152,5 +152,19 @@
     "id": 11,
     "learned": false,
     "addedAt": "2026-12-13"
+  },
+  {
+    "word": "Sabiduria",
+    "translation": "Даналық",
+    "language": "Spanish",
+    "level": "B2",
+    "difficulty": 5,
+    "tags": [
+      "#noun",
+      "#abstract"
+    ],
+    "id": 12,
+    "learned": false,
+    "addedAt": "2026-12-13"
   }
 ]
