@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Flashcards</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Language Flashcards</h1>
+
+  <section>
+    <label>Фильтр по языку:
+      <select id="filter">
+        <option value="">Все языки</option>
+        <option value="English">English</option>
+      </select>
+    </label>
+  </section>
+
+  <div id="error"></div>
+
+  <form id="card-form">
+    <input id="word" placeholder="Слово" required>
+    <input id="translation" placeholder="Перевод" required>
+    <input id="language" placeholder="Язык (например, English)" required>
+    <select id="level">
+      <option>A1</option><option>A2</option><option>B1</option>
+      <option>B2</option><option>C1</option><option>C2</option>
+    </select>
+    <input id="difficulty" type="number" min="1" max="10" placeholder="Сложность 1-10" required>
+    <input id="tags" placeholder="Теги через запятую">
+    <label><input id="learned" type="checkbox"> Выучено</label>
+    <button type="submit">Добавить</button>
+  </form>
+
+  <div id="cards"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
