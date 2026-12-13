@@ -17,8 +17,13 @@ async function readData() {
     }
     throw error;
   }
+
   try {
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      throw new Error('cards.json root must be an array');
+    }
+    return parsed;
   } catch {
     throw new Error('cards.json contains invalid JSON');
   }
@@ -29,7 +34,7 @@ async function writeData(data) {
 }
 
 export async function getAll() {
-  return readData();
+  return await readData();
 }
 
 export async function getById(id) {
@@ -39,14 +44,21 @@ export async function getById(id) {
 
 export async function create(data) {
   const cards = await readData();
-  const nextId = cards.reduce((max, c) => Math.max(max, c.id), 0) + 1;
-  const card = {
-    ...data,
+  const nextId = cards.reduce((max, c) => Math.max(max, Number(c.id) || 0), 0) + 1;
+
+  const newCard = {
+    word: data.word.trim(),
+    translation: data.translation.trim(),
+    language: data.language.trim(),
+    level: data.level.trim(),
+    difficulty: Number(data.difficulty),
+    tags: Array.isArray(data.tags) ? data.tags : [],
     id: nextId,
     learned: false,
     addedAt: new Date().toISOString().slice(0, 10),
   };
-  cards.push(card);
+
+  cards.push(newCard);
   await writeData(cards);
-  return card;
+  return newCard;
 }

@@ -29,112 +29,127 @@
   },
   {
     "id": 3,
-    "word": "Meticulous",
-    "translation": "Мұқият",
-    "language": "English",
-    "level": "C1",
-    "learned": false,
-    "difficulty": 6,
+    "word": "Қанағат",
+    "translation": "Contentment",
+    "language": "Kazakh",
+    "level": "B2",
+    "learned": true,
+    "difficulty": 5,
     "tags": [
-      "adjective",
-      "work"
+      "noun",
+      "values"
     ],
     "addedAt": "2026-12-02"
   },
   {
     "id": 4,
-    "word": "Benevolent",
-    "translation": "Қайырымды",
-    "language": "English",
-    "level": "C1",
-    "learned": false,
-    "difficulty": 7,
+    "word": "Алғыс",
+    "translation": "Gratitude",
+    "language": "Kazakh",
+    "level": "A2",
+    "learned": true,
+    "difficulty": 2,
     "tags": [
-      "adjective",
-      "character"
+      "noun",
+      "daily"
     ],
     "addedAt": "2026-12-02"
   },
   {
     "id": 5,
-    "word": "Eloquent",
-    "translation": "Шешен",
-    "language": "English",
-    "level": "C1",
+    "word": "Вдохновение",
+    "translation": "Inspiration",
+    "language": "Russian",
+    "level": "B1",
     "learned": true,
-    "difficulty": 5,
+    "difficulty": 3,
     "tags": [
-      "adjective",
-      "speech"
+      "noun",
+      "art"
     ],
     "addedAt": "2026-12-03"
   },
   {
     "id": 6,
-    "word": "Ambiguous",
-    "translation": "Екіұшты",
-    "language": "English",
-    "level": "B2",
+    "word": "Мировоззрение",
+    "translation": "Worldview",
+    "language": "Russian",
+    "level": "C1",
     "learned": false,
-    "difficulty": 5,
+    "difficulty": 8,
     "tags": [
-      "adjective",
-      "abstract"
+      "noun",
+      "philosophy"
     ],
     "addedAt": "2026-12-03"
   },
   {
     "id": 7,
-    "word": "Pragmatic",
-    "translation": "Прагматикалық",
-    "language": "English",
-    "level": "B2",
-    "learned": true,
-    "difficulty": 4,
+    "word": "Madrugada",
+    "translation": "Таң алды",
+    "language": "Spanish",
+    "level": "B1",
+    "learned": false,
+    "difficulty": 5,
     "tags": [
-      "adjective",
-      "thinking"
+      "noun",
+      "time"
     ],
     "addedAt": "2026-12-04"
   },
   {
     "id": 8,
-    "word": "Candid",
-    "translation": "Ашық",
-    "language": "English",
+    "word": "Aprovechar",
+    "translation": "Тиімді пайдалану",
+    "language": "Spanish",
     "level": "B2",
-    "learned": false,
-    "difficulty": 3,
+    "learned": true,
+    "difficulty": 6,
     "tags": [
-      "adjective",
-      "speech"
+      "verb",
+      "daily"
     ],
     "addedAt": "2026-12-05"
   },
   {
-    "word": "Serendipity",
-    "translation": "Кездейсоқ бақытты жаңалық",
-    "language": "English",
-    "level": "C1",
-    "difficulty": 5,
-    "tags": [
-      "vocabulary",
-      "advanced"
-    ],
     "id": 9,
+    "word": "Épanouissement",
+    "translation": "Өркендеу",
+    "language": "French",
+    "level": "C1",
     "learned": false,
+    "difficulty": 8,
+    "tags": [
+      "noun",
+      "abstract"
+    ],
     "addedAt": "2026-12-13"
   },
   {
-    "word": "Resilience",
-    "translation": "Төзімділік",
+    "id": 10,
+    "word": "Bienveillance",
+    "translation": "Ізгі ниет",
+    "language": "French",
+    "level": "B2",
+    "learned": false,
+    "difficulty": 6,
+    "tags": [
+      "noun",
+      "character"
+    ],
+    "addedAt": "2026-12-13"
+  },
+  {
+    "word": "Serendipity",
+    "translation": "Счастливая случайность",
     "language": "English",
     "level": "C1",
-    "difficulty": 7,
+    "difficulty": 6,
     "tags": [
-      "vocabulary"
+      "#noun",
+      "#positive"
     ],
-    "id": 10,
+    "id": 11,
     "learned": false,
     "addedAt": "2026-12-13"
   }
