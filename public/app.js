@@ -3,7 +3,6 @@ const errorBox = document.getElementById('error');
 const filter = document.getElementById('filter');
 const form = document.getElementById('card-form');
 
-// ---------- Статус "выучено" (хранится в браузере) ----------
 function getLearnedIds() {
   try {
     return JSON.parse(localStorage.getItem('learnedIds')) || [];
@@ -18,11 +17,10 @@ function toggleLearned(id) {
   try {
     localStorage.setItem('learnedIds', JSON.stringify(updated));
   } catch {
-    // если хранилище недоступно, просто не сохраняем
+  
   }
 }
 
-// ---------- Фильтр языков (собирается из карточек) ----------
 async function loadLanguages() {
   try {
     const response = await fetch('/api/cards');
@@ -41,11 +39,10 @@ async function loadLanguages() {
     }
     filter.value = current;
   } catch {
-    // фильтр просто останется как есть
+   
   }
 }
 
-// ---------- Загрузка и отображение карточек ----------
 async function loadCards(language = '') {
   try {
     const url = language
@@ -99,10 +96,8 @@ function renderCards(cards) {
   });
 }
 
-// ---------- Фильтр ----------
 filter.addEventListener('change', () => loadCards(filter.value));
 
-// ---------- Создание карточки ----------
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   errorBox.textContent = '';
