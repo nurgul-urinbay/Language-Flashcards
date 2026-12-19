@@ -24,22 +24,25 @@ function toggleLearned(id) {
 async function loadLanguages() {
   try {
     const response = await fetch('/api/cards');
-    const cards = await response.json();
+    const result = await response.json();
     if (!response.ok) return;
 
+    const cards = result.data;
     const languages = [...new Set(cards.map(c => c.language))].sort();
     const current = filter.value;
 
     filter.innerHTML = '<option value="">Все языки</option>';
+
     for (const lang of languages) {
       const option = document.createElement('option');
       option.value = lang;
       option.textContent = lang;
       filter.appendChild(option);
     }
+
     filter.value = current;
-  } catch {
-   
+  } catch (error) {
+    console.error('Error loading languages:', error);
   }
 }
 
@@ -48,15 +51,19 @@ async function loadCards(language = '') {
     const url = language
       ? '/api/cards?language=' + encodeURIComponent(language)
       : '/api/cards';
+
     const response = await fetch(url);
-    const cards = await response.json();
+    const result = await response.json();
+
     if (!response.ok) {
-      errorBox.textContent = cards.error;
+      errorBox.textContent = result.error;
       return;
     }
+
     errorBox.textContent = '';
-    renderCards(cards);
-  } catch {
+    renderCards(result.data);
+  } catch (error) {
+    console.error('Error loading cards:', error);
     errorBox.textContent = 'Сервер недоступен';
   }
 }
