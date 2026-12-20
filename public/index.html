@@ -9,31 +9,100 @@
 <body>
   <h1>Language Flashcards</h1>
 
-  <section>
-    <label>Фильтр по языку:
-      <select id="filter">
-        <option value="">Все языки</option>
-        <option value="English">English</option>
-      </select>
-    </label>
+  <section id="stats" class="stats-grid" aria-label="Статистика">
+    <div class="stat-card">
+      <span class="stat-label">Всего карточек</span>
+      <strong id="stat-total">0</strong>
+    </div>
+    <div class="stat-card stat-learned">
+      <span class="stat-label">Выучено</span>
+      <strong id="stat-learned">0</strong>
+    </div>
+    <div class="stat-card stat-unlearned">
+      <span class="stat-label">В изучении</span>
+      <strong id="stat-unlearned">0</strong>
+    </div>
+    <div class="stat-card stat-langs">
+      <span class="stat-label">По языкам</span>
+      <div id="stat-languages" class="stat-languages">—</div>
+    </div>
   </section>
 
-  <div id="error"></div>
+  <section class="controls">
+    <div class="control-group">
+      <label for="search">Поиск</label>
+      <input id="search" type="search" placeholder="Слово или перевод...">
+    </div>
 
-  <form id="card-form">
-    <input id="word" placeholder="Слово" required>
-    <input id="translation" placeholder="Перевод" required>
-    <input id="language" placeholder="Язык (например, English)" required>
-    <select id="level">
-      <option>A1</option><option>A2</option><option>B1</option>
-      <option>B2</option><option>C1</option><option>C2</option>
-    </select>
-    <input id="difficulty" type="number" min="1" max="10" placeholder="Сложность 1-10" required>
-    <input id="tags" placeholder="Теги через запятую">
-    <button type="submit">Добавить</button>
-  </form>
+    <div class="control-group">
+      <label for="filter">Язык</label>
+      <select id="filter">
+        <option value="">Все языки</option>
+      </select>
+    </div>
 
+    <div class="control-group">
+      <label for="sort">Сортировка</label>
+      <select id="sort">
+        <option value="word">По слову</option>
+        <option value="language">По языку</option>
+        <option value="level">По уровню</option>
+        <option value="difficulty">По сложности</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="order">Порядок</label>
+      <select id="order">
+        <option value="asc">По возрастанию</option>
+        <option value="desc">По убыванию</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="limit">На странице</label>
+      <select id="limit">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="status-message" role="status" aria-live="polite"></div>
+  <div id="error" role="alert"></div>
+
+  <section>
+    <h2 id="form-title">Добавить карточку</h2>
+    <form id="card-form">
+      <input id="word" placeholder="Слово" required>
+      <input id="translation" placeholder="Перевод" required>
+      <input id="language" placeholder="Язык (например, English)" required>
+      <select id="level">
+        <option value="A1">A1</option>
+        <option value="A2">A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+        <option value="C1">C1</option>
+        <option value="C2">C2</option>
+      </select>
+      <input id="difficulty" type="number" min="1" max="10" placeholder="Сложность 1-10" required>
+      <input id="tags" placeholder="Теги через запятую">
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">Добавить</button>
+        <button type="button" id="cancel-edit-btn" class="secondary-btn" hidden>Отмена</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="loading" class="loading" hidden>Загрузка карточек...</div>
   <div id="cards"></div>
+
+  <section id="pagination" class="pagination" aria-label="Пагинация">
+    <button type="button" id="prev-page">← Назад</button>
+    <span id="page-info">Страница 1 из 1</span>
+    <button type="button" id="next-page">Вперёд →</button>
+  </section>
 
   <script src="/app.js"></script>
 </body>
