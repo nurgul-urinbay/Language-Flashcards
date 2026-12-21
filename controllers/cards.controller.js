@@ -1,4 +1,4 @@
-import * as cardService from '../services/cards.service.js';
+import * as cardService from '../services/cards.operations.js';
 
 export async function getAllCards(req, res, next) {
   try {

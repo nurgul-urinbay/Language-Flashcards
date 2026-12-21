@@ -10,12 +10,13 @@ import {
 } from '../controllers/cards.controller.js';
 
 import { validateCard } from '../middleware/validateCard.js';
+import { validateCardsQuery } from '../middleware/validateCardsQuery.js';
 
 const router = express.Router();
 
 //GET all cards, POST a new card
 router.route('/')
-    .get(getAllCards)
+    .get(validateCardsQuery, getAllCards)
     .post(validateCard('create'), createCard)
     .all((req, res) => {
         res.set('Allow', 'GET, POST');
