@@ -13,8 +13,8 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const app = express();
 
 //Middleware
-app.use(express.json());
 app.use(requestLogger);
+app.use(express.json());
 app.use(express.static(PUBLIC_DIR));
 
 //Main page

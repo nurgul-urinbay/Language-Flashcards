@@ -166,5 +166,117 @@
     "id": 12,
     "learned": false,
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": 13,
+    "word": "Remarkable",
+    "translation": "Таңғаларлық",
+    "language": "English",
+    "level": "B2",
+    "learned": false,
+    "difficulty": 5,
+    "tags": [
+      "adjective",
+      "daily"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 14,
+    "word": "Resourceful",
+    "translation": "Тапқыр",
+    "language": "English",
+    "level": "B2",
+    "learned": false,
+    "difficulty": 6,
+    "tags": [
+      "adjective",
+      "character"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 15,
+    "word": "Ынтымақ",
+    "translation": "Solidarity",
+    "language": "Kazakh",
+    "level": "B1",
+    "learned": false,
+    "difficulty": 4,
+    "tags": [
+      "noun",
+      "values"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 16,
+    "word": "Благодарность",
+    "translation": "Gratitude",
+    "language": "Russian",
+    "level": "B1",
+    "learned": false,
+    "difficulty": 4,
+    "tags": [
+      "noun",
+      "emotions"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 17,
+    "word": "Amanecer",
+    "translation": "Рассвет",
+    "language": "Spanish",
+    "level": "A2",
+    "learned": false,
+    "difficulty": 3,
+    "tags": [
+      "noun",
+      "time"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 18,
+    "word": "Sérénité",
+    "translation": "Тыныштық",
+    "language": "French",
+    "level": "B2",
+    "learned": false,
+    "difficulty": 5,
+    "tags": [
+      "noun",
+      "emotions"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 19,
+    "word": "Curiosity",
+    "translation": "Қызығушылық",
+    "language": "English",
+    "level": "B1",
+    "learned": false,
+    "difficulty": 4,
+    "tags": [
+      "noun",
+      "learning"
+    ],
+    "addedAt": "2026-12-21"
+  },
+  {
+    "id": 20,
+    "word": "Persévérance",
+    "translation": "Табандылық",
+    "language": "French",
+    "level": "B2",
+    "learned": false,
+    "difficulty": 6,
+    "tags": [
+      "noun",
+      "character"
+    ],
+    "addedAt": "2026-12-21"
   }
 ]
