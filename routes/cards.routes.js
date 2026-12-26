@@ -14,6 +14,22 @@ import { validateCardsQuery } from '../middleware/validateCardsQuery.js';
 
 const router = express.Router();
 
+router.param('id', (req, res, next, id) => {
+    const numericId = Number(id);
+
+    if (!/^\d+$/.test(id) ||
+        !Number.isInteger(numericId) ||
+        numericId < 1 ||
+        numericId > 2147483647) {
+
+        const error = new Error('Invalid card ID');
+        error.status = 400;
+        return next(error);
+    }
+
+    next();
+});
+
 //GET all cards, POST a new card
 router.route('/')
     .get(validateCardsQuery, getAllCards)

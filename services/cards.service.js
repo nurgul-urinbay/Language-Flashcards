@@ -34,21 +34,7 @@ export async function getAllCards(query) {
     throw error;
   }
 
-  let cards = await repository.getAll();
-
-  if (language) {
-    cards = cards.filter(
-      card => card.language.toLowerCase() === language.toLowerCase()
-    );
-  }
-
-  if (search) {
-    const term = search.toLowerCase();
-    cards = cards.filter(card =>
-      card.word.toLowerCase().includes(term) ||
-      card.translation.toLowerCase().includes(term)
-    );
-  }
+ const cards = await repository.getAll({ language, search });
 
   cards.sort((a, b) => {
     const first = a[sort];
