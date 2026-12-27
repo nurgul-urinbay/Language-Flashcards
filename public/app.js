@@ -5,6 +5,7 @@ const loadingBox = document.getElementById('loading');
 
 const searchInput = document.getElementById('search');
 const filterSelect = document.getElementById('filter');
+const languageSelect = document.getElementById('language');
 const sortSelect = document.getElementById('sort');
 const orderSelect = document.getElementById('order');
 const limitSelect = document.getElementById('limit');
@@ -13,6 +14,12 @@ const form = document.getElementById('card-form');
 const formTitle = document.getElementById('form-title');
 const submitBtn = document.getElementById('submit-btn');
 const cancelEditBtn = document.getElementById('cancel-edit-btn');
+
+const dictionaryForm = document.getElementById('dictionary-form');
+const dictionaryInput = document.getElementById('dictionary-query');
+const dictionaryBtn = document.getElementById('dictionary-btn');
+const dictionaryError = document.getElementById('dictionary-error');
+const dictionaryResult = document.getElementById('dictionary-result');
 
 const prevPageBtn = document.getElementById('prev-page');
 const nextPageBtn = document.getElementById('next-page');
@@ -54,15 +61,15 @@ function extractErrorMessage(data) {
   if (data && Array.isArray(data.details) && data.details.length > 0) {
     return data.details.map(d => `${d.field}: ${d.message}`).join(' | ');
   }
-  return (data && (data.message || data.error)) || 'Произошла ошибка';
+  return (data && (data.message || data.error)) || 'An unexpected error occurred';
 }
 
 function resetForm() {
   state.editingId = null;
   state.editingLearned = false;
   form.reset();
-  formTitle.textContent = 'Добавить карточку';
-  submitBtn.textContent = 'Добавить';
+  formTitle.textContent = 'Add Flashcard';
+  submitBtn.textContent = 'Add';
   cancelEditBtn.hidden = true;
 }
 
@@ -72,13 +79,13 @@ function startEdit(card) {
 
   document.getElementById('word').value = card.word;
   document.getElementById('translation').value = card.translation;
-  document.getElementById('language').value = card.language;
+  languageSelect.value = card.language;
   document.getElementById('level').value = card.level;
   document.getElementById('difficulty').value = card.difficulty;
   document.getElementById('tags').value = Array.isArray(card.tags) ? card.tags.join(', ') : '';
 
-  formTitle.textContent = `Редактирование карточки #${card.id}`;
-  submitBtn.textContent = 'Сохранить изменения';
+  formTitle.textContent = `Edit Flashcard #${card.id}`;
+  submitBtn.textContent = 'Save changes';
   cancelEditBtn.hidden = false;
   form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -105,7 +112,52 @@ function updateStats(cards) {
   }
 }
 
-async function loadMetadataAndLanguages() {
+function populateLanguageSelects(languageNames) {
+  const currentFilter = filterSelect.value;
+  const currentFormLang = languageSelect.value;
+
+  filterSelect.textContent = '';
+  const allOption = document.createElement('option');
+  allOption.value = '';
+  allOption.textContent = 'All languages';
+  filterSelect.appendChild(allOption);
+
+  languageSelect.textContent = '';
+  const placeholderOption = document.createElement('option');
+  placeholderOption.value = '';
+  placeholderOption.textContent = 'Select language';
+  languageSelect.appendChild(placeholderOption);
+
+  for (const name of languageNames) {
+    const filterOption = document.createElement('option');
+    filterOption.value = name;
+    filterOption.textContent = name;
+    filterSelect.appendChild(filterOption);
+
+    const formOption = document.createElement('option');
+    formOption.value = name;
+    formOption.textContent = name;
+    languageSelect.appendChild(formOption);
+  }
+
+  filterSelect.value = currentFilter;
+  languageSelect.value = currentFormLang;
+}
+
+async function loadLanguagesFromApi() {
+  try {
+    const response = await fetch('/api/languages');
+    if (!response.ok) return;
+    const data = await response.json();
+    const list = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+    const names = [...new Set(list.map(item => (typeof item === 'string' ? item : item.name)).filter(Boolean))].sort();
+    populateLanguageSelects(names);
+  } catch (error) {
+    console.error('Error loading languages:', error);
+  }
+}
+
+async function loadStats() {
   try {
     const allCards = [];
     let page = 1;
@@ -122,26 +174,8 @@ async function loadMetadataAndLanguages() {
     }
 
     updateStats(allCards);
-
-    const languages = [...new Set(allCards.map(c => c.language))].sort();
-    const current = filterSelect.value;
-
-    filterSelect.textContent = '';
-    const defaultOption = document.createElement('option');
-    defaultOption.value = '';
-    defaultOption.textContent = 'Все языки';
-    filterSelect.appendChild(defaultOption);
-
-    for (const lang of languages) {
-      const option = document.createElement('option');
-      option.value = lang;
-      option.textContent = lang;
-      filterSelect.appendChild(option);
-    }
-
-    filterSelect.value = current;
   } catch (error) {
-    console.error('Error loading languages/stats:', error);
+    console.error('Error loading stats:', error);
   }
 }
 
@@ -171,7 +205,7 @@ function renderPagination(pagination) {
   state.page = page;
   state.totalPages = totalPages;
 
-  pageInfo.textContent = `Страница ${page} из ${totalPages} (всего: ${totalItems})`;
+  pageInfo.textContent = `Page ${page} of ${totalPages} (total: ${totalItems})`;
   prevPageBtn.disabled = page <= 1;
   nextPageBtn.disabled = page >= totalPages;
 }
@@ -182,7 +216,7 @@ function renderCards(cards) {
   if (!cards || cards.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = 'Карточек не найдено. Попробуйте изменить фильтры или добавить новую карточку.';
+    empty.textContent = 'No flashcards found. Try changing your filters or add a new card.';
     cardsBox.appendChild(empty);
     return;
   }
@@ -212,7 +246,7 @@ function renderCards(cards) {
     badges.append(langBadge, levelBadge);
 
     const meta = document.createElement('p');
-    meta.textContent = `Сложность: ${c.difficulty}/10 · ${isLearned ? '✓ Выучено' : 'Не выучено'}`;
+    meta.textContent = `Difficulty: ${c.difficulty}/10 · ${isLearned ? '✓ Learned' : 'Not learned'}`;
 
     const tags = document.createElement('p');
     tags.className = 'tags';
@@ -221,7 +255,7 @@ function renderCards(cards) {
       : '';
 
     const addedAt = document.createElement('small');
-    addedAt.textContent = `Добавлено: ${c.addedAt || '—'}`;
+    addedAt.textContent = `Added: ${c.addedAt || c.added_at || '—'}`;
 
     const actions = document.createElement('div');
     actions.className = 'card-actions';
@@ -229,19 +263,19 @@ function renderCards(cards) {
     const learnBtn = document.createElement('button');
     learnBtn.type = 'button';
     learnBtn.className = 'learn-btn';
-    learnBtn.textContent = isLearned ? 'Вернуть в изучение' : 'Я выучила';
+    learnBtn.textContent = isLearned ? 'Return to study' : 'Mark as learned';
     learnBtn.addEventListener('click', () => handleToggleLearned(c));
 
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'edit-btn';
-    editBtn.textContent = 'Редактировать';
+    editBtn.textContent = 'Edit';
     editBtn.addEventListener('click', () => startEdit(c));
 
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className = 'delete-btn';
-    deleteBtn.textContent = 'Удалить';
+    deleteBtn.textContent = 'Delete';
     deleteBtn.addEventListener('click', () => handleDelete(c));
 
     actions.append(learnBtn, editBtn, deleteBtn);
@@ -269,7 +303,7 @@ async function loadCards() {
     renderPagination(result.pagination);
   } catch (error) {
     console.error('Error loading cards:', error);
-    showError('Сервер недоступен');
+    showError('Server is unavailable');
   } finally {
     loadingBox.hidden = true;
   }
@@ -290,15 +324,15 @@ async function handleToggleLearned(card) {
       return;
     }
 
-    showSuccess(data.learned ? 'Карточка отмечена как выученная' : 'Карточка возвращена в изучение');
-    await Promise.all([loadMetadataAndLanguages(), loadCards()]);
+    showSuccess(data.learned ? 'Card marked as learned' : 'Card moved back to study');
+    await Promise.all([loadStats(), loadCards()]);
   } catch {
-    showError('Сервер недоступен');
+    showError('Server is unavailable');
   }
 }
 
 async function handleDelete(card) {
-  const confirmed = window.confirm(`Удалить карточку «${card.word}»?`);
+  const confirmed = window.confirm(`Delete flashcard "${card.word}"?`);
   if (!confirmed) return;
 
   showError('');
@@ -317,10 +351,10 @@ async function handleDelete(card) {
       resetForm();
     }
 
-    showSuccess(`Карточка «${card.word}» удалена`);
-    await Promise.all([loadMetadataAndLanguages(), loadCards()]);
+    showSuccess(`Flashcard "${card.word}" deleted`);
+    await Promise.all([loadStats(), loadCards()]);
   } catch {
-    showError('Сервер недоступен');
+    showError('Server is unavailable');
   }
 }
 
@@ -331,7 +365,7 @@ form.addEventListener('submit', async (event) => {
   const payload = {
     word: document.getElementById('word').value.trim(),
     translation: document.getElementById('translation').value.trim(),
-    language: document.getElementById('language').value.trim(),
+    language: languageSelect.value,
     level: document.getElementById('level').value,
     difficulty: Number(document.getElementById('difficulty').value),
     learned: state.editingId !== null ? state.editingLearned : false,
@@ -361,10 +395,80 @@ form.addEventListener('submit', async (event) => {
     }
 
     resetForm();
-    showSuccess(isEditing ? 'Карточка обновлена' : 'Карточка добавлена');
-    await Promise.all([loadMetadataAndLanguages(), loadCards()]);
+    showSuccess(isEditing ? 'Flashcard updated' : 'Flashcard added');
+    await Promise.all([loadStats(), loadCards()]);
   } catch {
-    showError('Сервер недоступен');
+    showError('Server is unavailable');
+  }
+});
+
+dictionaryForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const query = dictionaryInput.value.trim();
+
+  dictionaryError.textContent = '';
+  dictionaryResult.hidden = true;
+  dictionaryResult.textContent = '';
+
+  if (!query) {
+    dictionaryError.textContent = 'Please enter an English word to look up.';
+    return;
+  }
+
+  dictionaryBtn.disabled = true;
+  dictionaryBtn.textContent = 'Searching...';
+
+  try {
+    const response = await fetch(`/api/external?query=${encodeURIComponent(query)}`);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      dictionaryError.textContent = extractErrorMessage(data);
+      return;
+    }
+
+    const heading = document.createElement('div');
+    heading.className = 'dict-word-row';
+
+    const wordEl = document.createElement('strong');
+    wordEl.className = 'dict-word';
+    wordEl.textContent = data.word;
+
+    heading.appendChild(wordEl);
+
+    if (data.phonetic) {
+      const phoneticEl = document.createElement('span');
+      phoneticEl.className = 'dict-phonetic';
+      phoneticEl.textContent = data.phonetic;
+      heading.appendChild(phoneticEl);
+    }
+
+    if (data.partOfSpeech) {
+      const posEl = document.createElement('span');
+      posEl.className = 'badge';
+      posEl.textContent = data.partOfSpeech;
+      heading.appendChild(posEl);
+    }
+
+    const defEl = document.createElement('p');
+    defEl.className = 'dict-definition';
+    defEl.textContent = data.definition;
+
+    dictionaryResult.append(heading, defEl);
+
+    if (data.example) {
+      const exampleEl = document.createElement('p');
+      exampleEl.className = 'dict-example';
+      exampleEl.textContent = `Example: "${data.example}"`;
+      dictionaryResult.appendChild(exampleEl);
+    }
+
+    dictionaryResult.hidden = false;
+  } catch {
+    dictionaryError.textContent = 'External dictionary service is unavailable.';
+  } finally {
+    dictionaryBtn.disabled = false;
+    dictionaryBtn.textContent = 'Look up';
   }
 });
 
@@ -413,5 +517,6 @@ nextPageBtn.addEventListener('click', () => {
   }
 });
 
-loadMetadataAndLanguages();
+loadLanguagesFromApi();
+loadStats();
 loadCards();

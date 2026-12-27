@@ -245,3 +245,62 @@ small { color: #888; }
   font-weight: 600;
   color: #374151;
 }
+
+.dictionary-form {
+  display: flex;
+  gap: 10px;
+}
+
+.dictionary-form input {
+  flex: 1;
+}
+
+.dictionary-error {
+  color: #b00020;
+  background: #fde7ea;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.dictionary-error:not(:empty) {
+  padding: 10px 14px;
+}
+
+.dictionary-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f5f8ff;
+  border-left: 4px solid #4a7cff;
+  border-radius: 8px;
+}
+
+.dict-word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dict-word {
+  font-size: 18px;
+  color: #111827;
+}
+
+.dict-phonetic {
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.dict-definition {
+  margin: 0 0 4px;
+  color: #1f2937;
+}
+
+.dict-example {
+  margin: 0;
+  color: #4b5563;
+  font-style: italic;
+  font-size: 14px;
+}
